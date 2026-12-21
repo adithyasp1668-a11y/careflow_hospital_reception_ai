@@ -42,3 +42,5 @@ Open the printed laptop URL. Check an existing appointment and administrator acc
 - Run npm run backup for a local snapshot. Run npm run recover -- "database/backups/DATE/FILE.db" with the actual file path to verify and extract a separate copy under database/recovered-*. Keep its checksum alongside the backup. To use a recovered copy, stop the server and place that file in database/data in a clean installation with matching settings. Firestore and Firebase Authentication require separate protection.
 
 Read the [architecture guide](docs/ARCHITECTURE.md) before editing. Earlier version guides in docs describe their original layouts. Use this README for current file paths.
+
+Fully Deploy website:https://careflowhospitalreceptionai.vercel.app/
