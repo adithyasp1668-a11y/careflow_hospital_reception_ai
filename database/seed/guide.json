@@ -1,0 +1,50 @@
+[
+  [
+    "Arrival & parking",
+    "parking|park my car|directions|entrance|पार्किंग",
+    "Use the east gate for parking and enter through Lobby A.",
+    "पूर्वी गेट से पार्किंग और लॉबी ए से प्रवेश करें।"
+  ],
+  [
+    "Outpatient hours",
+    "hours|timing|open|closing|समय",
+    "The outpatient desk is open daily from 8 AM to 6 PM.",
+    "ओपीडी रोज़ सुबह 8 से शाम 6 बजे तक खुली है।"
+  ],
+  [
+    "First visit",
+    "prepare|bring|document|preparation|तैयारी",
+    "Bring your ID and appointment confirmation. Arrive 15 minutes early.",
+    "पहचान पत्र और बुकिंग की पुष्टि लाएँ। 15 मिनट पहले आएँ।"
+  ],
+  [
+    "Access services",
+    "wheelchair|accessible|accessibility|व्हीलचेयर",
+    "Wheelchairs are available at the Lobby A help desk. The step-free entrance is at the east gate.",
+    "लॉबी ए पर व्हीलचेयर उपलब्ध है। पूर्वी गेट पर रैंप है।"
+  ],
+  [
+    "Insurance desk",
+    "insurance|cashless|बीमा",
+    "Bring your policy card to the insurance desk in Lobby B. Staff must verify coverage.",
+    "लॉबी बी में बीमा कार्ड दिखाएँ। स्टाफ कवरेज की पुष्टि करेगा।"
+  ],
+  [
+    "Payment methods",
+    "payment methods|pay by|upi|debit card|credit card|भुगतान",
+    "The billing desk accepts UPI, cards and cash.",
+    "बिलिंग काउंटर पर यूपीआई, कार्ड और नकद स्वीकार हैं।"
+  ],
+  [
+    "Visitor policy",
+    "visiting hours|visitors|attendant|मुलाकात",
+    "Ward visiting hours are 4 PM to 6 PM. One visitor at a time.",
+    "वार्ड में शाम 4 से 6 बजे तक एक बार में एक व्यक्ति मिल सकता है।"
+  ],
+  [
+    "Report collection",
+    "collect reports|pick up reports|report collection|collect my report",
+    "For printed reports, bring your ID and receipt to the records desk in Lobby B.",
+    "रिपोर्ट लेने के लिए पहचान पत्र और रसीद लॉबी बी में लाएँ।"
+  ]
+]

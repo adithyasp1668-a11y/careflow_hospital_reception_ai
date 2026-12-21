@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="en">
+  <meta charset="utf-8" /><meta
+    name="viewport"
+    content="width=device-width,initial-scale=1"
+  /><title>CareFlow · Lotus Hospital</title
+  ><link rel="stylesheet" href="style.css" />
+  <link rel="stylesheet" href="studio.css"><header>
+    <strong><i data-lucide="flower"></i>CareFlow</strong>
+    <nav>
+      <button id="overview" onclick="navigate('')">Home</button>
+      <button id="patient" onclick="navigate('call')">
+        <i data-lucide="headphones"></i>Reception</button
+      ><button id="doctors" onclick="navigate('doctors')">Doctors</button
+      ><button id="appointments" onclick="navigate('visits')">
+        Appointments</button
+      ><button id="staff" onclick="navigate('staff')">
+        <i data-lucide="panels-top-left"></i>Staff console <b id="count"></b>
+      </button>
+    </nav>
+    <div class="facility">
+      <i data-lucide="hospital"></i> Lotus Hospital <small id="workspace12"></small>
+      <button title="Sign out of CareFlow" aria-label="Sign out of CareFlow" onclick="leavePortal()">
+        <i data-lucide="log-out"></i>
+      </button>
+    </div>
+  </header>
+  <main>
+    <section id="directory" hidden></section>
+<section id="home"></section>
+    <section id="visits" hidden></section>
+
+    <section id="desk">
+      <div class="heading">
+        <h1>Voice reception</h1>
+        <div class="audioTools">
+          <button id="autoVoice" aria-pressed="false" onclick="toggleAuto()">
+            <i data-lucide="mic"></i>Hands-free</button
+          ><select id="lang" aria-label="Language">
+            <option>English (IN)</option>
+            <option>हिन्दी (IN)</option><option>ಕನ್ನಡ · Beta</option>
+          </select>
+        </div>
+      </div>
+      <div id="micPanel">
+        <button id="micTest" onclick="testMic()">Test mic</button
+        ><meter
+          min="0"
+          max="1"
+          value="0"
+          id="level"
+          aria-label="Microphone level"
+        ></meter
+        ><select
+          id="provider"
+          aria-label="Transcription service"
+          onchange="switchProvider()"
+        >
+          <option>Browser speech</option>
+          <option disabled>OpenAI · key required</option></select
+        ><span id="feedback" role="status"
+          >Use fictional details. Browser speech may use your browser
+          provider.</span
+        >
+      </div>
+      <div class="grantBar">
+        <label
+          ><input type="checkbox" id="gptMode" disabled /> GPT assistance</label
+        ><label
+          ><input type="checkbox" id="voiceMode" disabled /> Smallest AI
+          voice</label
+        ><label><input type="checkbox" id="review21"> Review speech before sending</label><span id="grantNote"></span>
+      </div>
+      <div id="progress"></div>
+      <div id="memory14" hidden><span></span><button onclick="talk('Recap')">Recap</button><button onclick="talk('Any day any time')">All times</button></div>
+      <div class="grid">
+        <article class="voice">
+          <div class="status">
+            <span id="light"></span><span id="state">Ready to call</span>
+          </div>
+          <button
+            class="sound"
+            title="Toggle speech"
+            id="sound"
+            onclick="toggleSound()"
+          ></button>
+          <div id="sculpture"></div>
+          <h2>Mira</h2>
+          <div id="subtitle">AI receptionist · Lotus Hospital</div>
+          <div class="controls" id="controls"></div>
+        </article>
+        <article class="chat">
+          <div class="title">
+            <i data-lucide="messages-square"></i>Live transcript
+            <small id="timer">00:00</small>
+          </div>
+          <div id="messages" aria-live="polite"></div>
+          <div id="options"></div>
+          <form>
+            <input
+              maxlength="360"
+              placeholder="Type a message…"
+              aria-label="Message"
+            /><button title="Send"><i data-lucide="arrow-up"></i></button>
+          </form>
+        </article>
+      </div>
+      <div id="insights"></div>
+      <h3>Try a patient journey</h3>
+      <div class="journeys" id="paths"></div>
+    </section>
+    <section id="consoleView" hidden></section>
+    <footer>
+      <i data-lucide="shield-check"></i> Simulation only · Use fictional
+      details. No real medical assistance. Optional test email.
+    </footer>
+  </main>
+  <script src="icons.js"></script>
+  <script src="studio.js"></script><script src="app.js"></script>
+</html>

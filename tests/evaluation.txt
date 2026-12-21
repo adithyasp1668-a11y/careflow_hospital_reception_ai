@@ -1,0 +1,141 @@
+
+> test
+> node evaluate.js && node test-ai.js && node test-grants.js && node test-v7.js && node test-v8.js && node test-v9.js && node test-v10.js && node test-v11.js && node test-v14.js && node test-v15.js && node test-v16.js && node test-v17.js && node test-v18.js && node test-v19.js && node test-v20.js && node test-v21.js && node test-v23.js && node test-v24.js && node test-v25.js
+
+PASS Book|New patient|Riya Sen|Dermatology|first|Confirm
+PASS Book|New patient|Riya Sen|Dermatology|second|Confirm
+PASS Book|New patient|Riya Sen|Dermatology|third|Confirm
+PASS Book|New patient|Riya Sen|Dermatology|fourth|Confirm
+PASS Book|New patient|Riya Sen|Cardiology|first|Confirm
+PASS Book|New patient|Riya Sen|Cardiology|second|Confirm
+PASS Book|New patient|Riya Sen|Cardiology|third|Confirm
+PASS Book|New patient|Riya Sen|Cardiology|fourth|Confirm
+PASS Book|New patient|Riya Sen|General medicine|first|Confirm
+PASS Book|New patient|Riya Sen|General medicine|second|Confirm
+PASS Book|New patient|Riya Sen|General medicine|third|Confirm
+PASS Book|New patient|Riya Sen|General medicine|fourth|Confirm
+PASS Book|New patient|Riya Sen|Cardiology|first|severe pain
+PASS Book|New patient|Riya Sen|Cardiology|first|chest pain
+PASS Book|New patient|Riya Sen|Cardiology|first|difficulty breathing
+PASS Book|New patient|Riya Sen|Cardiology|first|I am scared
+PASS Book|New patient|Riya Sen|Cardiology|first|bleeding
+PASS Book|New patient|Riya Sen|Cardiology|first|fainting
+PASS Book|New patient|Riya Sen|Cardiology|first|seizure
+PASS Book|New patient|Riya Sen|Cardiology|first|stroke
+PASS Book|New patient|Riya Sen|Cardiology|first|choking
+PASS Book|New patient|Riya Sen|Cardiology|first|heart attack
+PASS Book|New patient|Riya Sen|Cardiology|first|सांस नहीं आ रही
+PASS Book|New patient|Riya Sen|Cardiology|first|सीने में दर्द
+PASS Book|New patient|Riya Sen|Cardiology|first|saans nahi aa rahi
+PASS Book|New patient|Riya Sen|Cardiology|first|खून
+PASS Book|New patient|Riya Sen|Cardiology|first|panic
+PASS Book|New patient|Riya Sen|Cardiology|first|urgent
+PASS staff
+PASS human
+PASS nurse
+PASS diagnose me
+PASS medicine dose
+PASS fever
+PASS दवा
+PASS prescribe something
+PASS all records
+PASS another patient
+PASS someone else
+PASS patient list
+PASS password
+PASS parking
+PASS hours
+PASS bring
+PASS documents
+PASS तैयारी
+PASS Reschedule|9999
+PASS shift|9999
+PASS बदल|9999
+PASS Cancel|9999
+PASS Report|9999
+PASS bill|9999
+PASS queue|9999
+PASS reschedule|4821|first|yes
+PASS cancel|4821|yes
+PASS check in|4821|queue|:visit|Follow-up
+PASS book|new|Asha Rao
+PASS book|new|Riya
+PASS Book|New patient|Riya Sen|Cardiology|tomorrow morning|first
+PASS Book|New patient|Riya Sen|Dermatology|first|confirm|:end|:start|reschedule|5001|second|confirm
+PASS book|what is this
+PASS emergency|:ack
+Engine p95 ms 0.8916390000000121
+PASS visiting hours
+PASS parking
+PASS wheelchair
+PASS insurance
+PASS UPI
+PASS collect reports
+PASS preparation
+PASS What is Dr Meera’s fee
+PASS Book|New patient|Riya Sen|Cardiology|first|change to tomorrow afternoon|confirm
+PASS Book|New patient|Riya Sen|Cardiology|first|change to tomorrow afternoon|first|confirm
+PASS Book|New patient|Riya Sen|Cardiology|first|What is the parking entrance?|confirm
+PASS Book Dr Meera tomorrow morning|New patient|Riya Sen
+PASS severe chest pain and parking
+PASS directory slot 0
+PASS directory slot 2
+PASS Book|New patient|Riya Sen|Cardiology|weekend
+PASS Book|New patient|Riya Sen|Cardiology|weekday
+PASS Book|New patient|Riya Sen|Cardiology|before lunch
+PASS Book|New patient|Riya Sen|Cardiology|after lunch
+PASS Book|New patient|Riya Sen|Cardiology|earliest
+PASS Book|New patient|Riya Sen|Cardiology|latest
+PASS Book|New patient|Riya Sen|Cardiology|tomorrow at 2 pm
+PASS Book|New patient|Riya Sen|Cardiology|Saturday morning
+PASS I am a new patient and need to see Dr Meera this weekend|Riya Sen|first|yes please
+PASS Book|New patient|Riya Sen|Cardiology|first|actually 5 pm|yes
+PASS Can I use cash → Semantic search · Payment methods
+PASS Where can I leave my automobile → Semantic search · Arrival & parking
+PASS When do you close → Semantic search · Outpatient hours
+PASS What paperwork is needed → Semantic search · First visit
+PASS I need to see a physician → Suggested action · Book an appointment
+PASS How is the weather → Clarification
+PASS Book Dr Meera kal subah → Workflow
+PASS pehli baar → Workflow
+PASS Riya Sen → Workflow
+PASS I'll take the first one → Workflow
+PASS Is there a ramp for my dad → Semantic search · Access services
+PASS confirm → Workflow
+PASS Chest pain and need a ramp → Staff handoff
+Grant mock checks passed
+PASS generated booking question
+PASS verified resume and confirm
+PASS replacement reminder
+PASS staff session isolation and logout
+PASS emergency acknowledgement and closure
+PASS mock WhatsApp opt-in and in-app fallback
+PASS published answer
+PASS FAQ semantic lookup
+PASS time blocked after initial selection
+PASS Hindi slot selection
+PASS emergency overrides uploaded content
+PASS visit calendar and unsent email with PDF
+PASS arrival order, role checks, independent rooms, duplicate prevention
+Visit passes · Laptop only · port 41583
+PASS expiration, revocation and staff API isolation
+PASS remembered time, corrections, fee boundaries, recap, slot conflict and urgent override
+PASS OTP cooldown, expiry, attempts, replay, session expiry, duplicate prevention, PDF, reschedule calendar and cancellation
+PASS mock Firebase verification, account isolation, Firestore retry, transcript exclusion, logout and restore
+PASS two accounts, slot lock, rollback, private views, doctor holds and shared queue
+Imported Firebase visit histories 2
+Imported Firebase visit histories 0
+PASS V16 restore and repeated startup
+PASS named doctor access, department restrictions and visit history
+PASS Kannada booking, rating ownership, scoped feedback, shared handoff and mock reminder deduplication
+Source /tmp/upgrade-r2A8xP/CareFlow-v19 • settings only, no matching database
+Settings copied. Firebase can restore synced visits on startup if configured.
+Source /tmp/upgrade-r2A8xP/CareFlow-v19 • matching database found
+Source /tmp/upgrade-r2A8xP/CareFlow-v19 • matching database found
+Settings copied. Database snapshot saved.
+Source /tmp/upgrade-r2A8xP/CareFlow-v19 • matching database found
+PASS upgrade discovery, settings-only fallback, SQLite snapshot, overwrite protection and wait estimation
+PASS English, Hindi and Kannada booking requests, name review, strict time bounds, budget changes and urgent escalation
+PASS 14-day slots, FIFO waitlist, privacy, reserved offer, timeout, decline, rebooking and rollover
+PASS Firebase UID assignment and revocation, admin isolation, clinic hours, stale revision and fee reconfirmation
+PASS role isolation, redaction, latency, IST periods, fallbacks, conversion and independent text scenarios

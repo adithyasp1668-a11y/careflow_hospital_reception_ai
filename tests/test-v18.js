@@ -1,0 +1,31 @@
+const assert = require("node:assert/strict");
+process.env.DOCTOR_2_PASSWORD = "test-only-doctor";
+process.env.DOCTOR_PASSWORD = "legacy";
+const ops = require("../backend/appointments/operations.js");
+assert.equal(ops.login("a", "Doctor", "legacy"), null);
+const t = ops.login("a", "doctor-1", "test-only-doctor");
+assert.equal(ops.access("a", t), "Doctor");
+assert.equal(ops.department("a", t), 1);
+assert.equal(ops.access("b", t), null);
+const db = new (require("node:sqlite").DatabaseSync)(":memory:");
+db.exec("create table demos(id text primary key,data text)");
+const h = require("../database/hospital.js").setup(db);
+const s = require("../backend/appointments/engine.js").fresh();
+ops.sync(s);
+db.prepare("insert into demos values(?,?)").run("a", JSON.stringify(s));
+assert(h.staff("Reception", "arrive", s.records[0].job, s.slots));
+const board = h.view(s, "b", "Doctor", 0).board;
+assert.equal(board.length, 1);
+assert.equal(h.view(s, "b", "Doctor", 1).board.length, 0);
+assert(!h.staff("Doctor", "block", "0:3:hold", s.slots, 1));
+assert(h.staff("Doctor", "block", "1:3:hold", s.slots, 1));
+const n = String(board[0].number);
+assert(!h.staff("Doctor", "consult", n, s.slots, 1));
+assert(h.staff("Doctor", "consult", n, s.slots, 0));
+assert(!h.staff("Doctor", "finish", n, s.slots, 1));
+assert(h.staff("Doctor", "finish", n, s.slots, 0));
+assert.equal(h.view(s, "b", "Doctor", 1).completed.length, 0);
+assert.equal(h.view(s, "b", "Doctor", 0).completed.length, 1);
+console.log(
+  "PASS named doctor access, department restrictions and visit history",
+);

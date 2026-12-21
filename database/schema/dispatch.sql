@@ -1,0 +1,1 @@
+CREATE TABLE IF NOT EXISTS dispatch (id TEXT PRIMARY KEY, result TEXT);

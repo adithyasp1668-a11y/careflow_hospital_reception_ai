@@ -1,0 +1,42 @@
+{
+  "name": "careflow",
+  "private": true,
+  "engines": {
+    "node": ">=22.13"
+  },
+  "scripts": {
+    "evaluate-mira": "node backend/reports/benchmark.js",
+    "upgrade": "node scripts/upgrade.js",
+    "demo": "node scripts/demo.js",
+    "check-setup": "node --env-file-if-exists=.env.local scripts/checkSetup.js",
+    "start": "node --env-file-if-exists=.env.local backend/server.js",
+    "test": "node tests/evaluate.js && node tests/test-ai.js && node tests/test-grants.js && node tests/test-v7.js && node tests/test-v8.js && node tests/test-v9.js && node tests/test-v10.js && node tests/test-v11.js && node tests/test-v14.js && node tests/test-v15.js && node tests/test-v16.js && node tests/test-v17.js && node tests/test-v18.js && node tests/test-v19.js && node tests/test-v20.js && node tests/test-v21.js && node tests/test-v23.js && node tests/test-v24.js && node tests/test-v25.js && node tests/test-v26.js && node tests/test-v27.js",
+    "check-grants": "node --env-file-if-exists=.env.local backend/ai/grants.js",
+    "restore-grants": "node scripts/restore-grants.cjs",
+    "check-whatsapp": "node --env-file-if-exists=.env.local backend/network/whatsapp.js",
+    "mobile": "node --env-file-if-exists=.env.local backend/server.js --mobile",
+    "build": "esbuild frontend/src/studio.jsx frontend/src/login.jsx --bundle --minify --outdir=frontend/dist --legal-comments=inline",
+    "check-mail": "node --env-file-if-exists=.env.local backend/access/patient.js",
+    "check-firebase": "node --env-file-if-exists=.env.local database/cloud.js",
+    "backup": "node --env-file-if-exists=.env.local database/recovery.js",
+    "recover": "node --env-file-if-exists=.env.local database/recovery.js recover",
+    "rehearse": "node tests/test-v26.js && node tests/test-v27.js",
+    "share-pass": "node --env-file-if-exists=.env.local backend/server.js --share-pass",
+    "build:vercel": "npm run build && node scripts/vercel.js"
+  },
+  "dependencies": {
+    "esbuild": "^0.28.2",
+    "firebase": "^13.5.1",
+    "firebase-admin": "^14.7.0",
+    "lucide-react": "^1.94.0",
+    "nodemailer": "^10.6.8",
+    "onnxruntime-node": "^1.20.1",
+    "pdfkit": "^0.17.2",
+    "qrcode": "^1.5.4",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1"
+  },
+  "overrides": {
+    "tar": "8.1.10"
+  }
+}

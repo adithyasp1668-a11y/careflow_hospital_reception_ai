@@ -1,0 +1,163 @@
+<!doctype html>
+<html lang="en">
+  <meta charset="utf-8" /><meta
+    name="viewport"
+    content="width=device-width,initial-scale=1"
+  /><title>CareFlow · Visit pass</title>
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+    body {
+      margin: auto;
+      padding: 32px 18px;
+      max-width: 470px;
+      background: #eef6f5;
+      color: #11313c;
+      font: 16px/1.5 system-ui;
+    }
+    header {
+      font-size: 21px;
+      font-weight: 750;
+      letter-spacing: -1px;
+    }
+    header b {
+      display: inline-block;
+      color: white;
+      background: teal;
+      border-radius: 11px;
+      padding: 0 9px;
+      margin-right: 7px;
+    }
+    article {
+      background: white;
+      border-radius: 24px;
+      overflow: hidden;
+      margin: 28px auto 18px;
+      box-shadow: 0 15px 45px #0d484411;
+    }
+    section,
+    main {
+      padding: 26px;
+    }
+    section {
+      background:
+        radial-gradient(circle at 100% 0, #118a88, transparent 65%), #064849;
+      color: white;
+    }
+    small {
+      letter-spacing: 2px;
+      font-size: 11px;
+      font-weight: bold;
+      color: #9af1de;
+    }
+    h1 {
+      margin: 14px 0 6px;
+      font-size: 32px;
+      line-height: 1.2;
+    }
+    p {
+      margin: 6px 0;
+    }
+    button {
+      background: #00776b;
+      border: 0;
+      width: 100%;
+      padding: 16px;
+      border-radius: 32px;
+      color: white;
+      font: bold 16px system-ui;
+      margin-top: 20px;
+    }
+    footer {
+      font-size: 13px;
+      color: #476273;
+      text-align: center;
+    }
+    #slot {
+      border-top: 1px dashed #bbcfcc;
+      margin-top: 16px;
+      padding-top: 16px;
+    }
+    #signal {
+      color: #006d62;
+      font-weight: 600;
+    }
+  </style>
+  <header><b>✚</b> CareFlow</header>
+  <article>
+    <section aria-live="polite">
+      <small>LOTUS HOSPITAL · VISIT PASS</small>
+      <h1 id="title">Connecting…</h1>
+      <p id="detail"></p>
+    </section>
+    <main id="info" hidden>
+      <strong id="doctor"></strong>
+      <p id="slot"></p>
+      <button id="check" hidden>Check in</button>
+    </main>
+  </article>
+  <footer>
+    <p id="signal"></p>
+    Demo only · No emergency assistance
+  </footer>
+  <script>
+    window.addEventListener("hashchange",()=>location.reload());
+    const el = (id) => document.getElementById(id),
+      key = location.hash.slice(1);
+    let busy = false,
+      stop = false;
+    async function refresh(path = "/status") {
+      if (busy || stop) return;
+      busy = true;
+      try {
+        const r = await fetch(path, {
+          method: "POST",
+          credentials: "omit",
+          headers: { "X-Pass": key },
+          signal: AbortSignal.timeout(6000),
+        });
+        if (!r.ok) {
+          stop = true;
+          el("info").hidden = true;
+          el("title").textContent = "Pass unavailable";
+          el("detail").textContent = "Request a fresh pass from the laptop.";
+          el("signal").textContent = "";
+          return;
+        }
+        const p = await r.json();
+        stop = p.status === "Visited";
+        el("signal").textContent = stop
+          ? "Visit closed"
+          : "● Connected · Updates every 2 seconds";
+        el("info").hidden = stop;
+        el("title").textContent = stop
+          ? "Visit complete"
+          : p.status === "Booked"
+            ? "Ready to check in"
+            : p.position
+              ? "Q" + p.number + " · Waiting"
+              : "Room " + p.room;
+        el("detail").textContent = stop
+          ? "Thank you for visiting Lotus Hospital."
+          : p.status === "Booked"
+            ? "Check in when you arrive at reception."
+            : p.position
+              ? "Your position in line is " +
+                p.position +
+                ". " + (p.estimate || "") + ". Keep this page open."
+              : "Q" + p.number + " · Please proceed to your doctor.";
+        el("doctor").textContent = p.doctor || "";
+        el("slot").textContent = (p.slot || "") + " IST";
+        el("check").hidden = p.status !== "Booked";
+      } catch {
+        el("signal").textContent = "Offline · Showing last update. Retrying…";
+      } finally {
+        busy = false;
+      }
+    }
+    el("check").onclick = () => refresh("/arrive");
+    refresh();
+    setInterval(() => refresh(), 2000);
+  </script>
+</html>

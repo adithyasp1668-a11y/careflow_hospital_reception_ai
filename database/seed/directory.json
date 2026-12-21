@@ -1,0 +1,23 @@
+[
+  {
+    "name": "Dr Meera Rao",
+    "dept": "Dermatology",
+    "room": "A 104",
+    "languages": "English, Hindi, Kannada",
+    "fee": 650
+  },
+  {
+    "name": "Dr Arjun Shah",
+    "dept": "Cardiology",
+    "room": "B 203",
+    "languages": "English, Hindi",
+    "fee": 850
+  },
+  {
+    "name": "Dr Anya Patel",
+    "dept": "General medicine",
+    "room": "A 108",
+    "languages": "English, Gujarati, Hindi",
+    "fee": 500
+  }
+]
